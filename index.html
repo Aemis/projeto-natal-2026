@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f2"><title>Uma mensagem para você</title>
+<link rel="stylesheet" href="styles.css"><script src="stories.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<svg class="texture-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="graphite" x="-8%" y="-8%" width="116%" height="116%">
+<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" result="grain"/>
+<feColorMatrix in="grain" type="saturate" values="0"/>
+<feComponentTransfer><feFuncA type="table" tableValues=".3 .85"/></feComponentTransfer>
+<feComposite in2="SourceGraphic" operator="in" result="dust"/>
+<feBlend in="SourceGraphic" in2="dust" mode="multiply"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale=".65" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<main class="paper">
+<section id="welcome" class="screen opening">
+<p id="dedication"></p>
+<button id="start" class="play" aria-label="Play: iniciar minha história"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hatching" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M0 0V3" stroke="currentColor" stroke-width="2" opacity=".7"/></pattern></defs><path d="M36 24 Q56 36 76 50 Q57 63 36 77 Q37 52 36 24Z" fill="url(#hatching)" stroke="currentColor" stroke-width="1.4"/><path d="M38 26 L74 51 L37 74 Z" fill="none" stroke="currentColor" stroke-width=".45" opacity=".5"/></svg></button>
+<h1>Oi! Tenho uma mensagem para você,<br>aperte no play para iniciar!</h1>
+<button id="greeting" class="quiet">Ouvir boas-vindas</button>
+<p id="voice-status" class="status" role="status"></p>
+</section>
+<section id="story" class="screen" hidden>
+<div id="drawing" class="drawing"><img id="portrait" hidden alt=""><p id="drawing-placeholder" class="placeholder"></p></div>
+<div id="written-pages"></div>
+<div class="navigation"><button id="next" class="ink-button">Continuar</button></div>
+</section>
+<section id="ending" class="screen ending" hidden>
+<div id="seven-stars" class="seven-stars" aria-label="Sete estrelas"></div>
+<p id="ending-name"></p><h2 class="new-year" tabindex="-1">Feliz <em>2027</em></h2>
+<p id="wish"></p><button id="restart" class="quiet">Ler de novo</button>
+</section>
+</main>
+<button id="sound" class="sound quiet" aria-pressed="false" hidden>Som desligado</button>
+<audio id="music" loop preload="none"></audio><audio id="greeting-audio" preload="none"></audio>
+</body></html>
