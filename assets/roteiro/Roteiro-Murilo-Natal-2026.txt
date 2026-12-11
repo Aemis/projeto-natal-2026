@@ -1,0 +1,333 @@
+PROJETO NATAL 2026
+ROTEIRO DE IMPLEMENTAÇÃO PARA CODEX
+Murilo e a grande aventura em 2026
+============================================================
+
+1. OBJETIVO
+
+Implementar a página personalizada do Murilo no projeto existente
+Projeto-Natal-2026, acessada pelo QR Code do dia 31 da Punch Box.
+A experiência deve ser um conto infantil interativo de retrospectiva
+de 2026 e celebração de 2027, ilustrado com os desenhos da tia Le.
+
+Antes de implementar, examine a estrutura, tecnologias, rotas e assets
+existentes. Preserve as demais páginas e reutilize os componentes e
+convenções do projeto. Não substitua a arquitetura sem necessidade.
+
+2. DIREÇÃO VISUAL E NAVEGAÇÃO
+
+- Mobile-first, com suporte a desktop e tablets.
+- Letras grandes, arredondadas, contraste adequado e cores alegres.
+- Estética de livro infantil artesanal, coerente com Murilo-Assets.png.
+- História em scroll vertical natural, sem avanço automático obrigatório.
+- Cada cena é revelada ao entrar na viewport; cenas curtas podem ocupar
+  menos de uma tela. Não bloquear a rolagem durante animações ou áudios.
+- Usar entradas suaves, pequenos saltos e efeitos de pop/plop.
+- Mostrar indicação discreta de que há mais conteúdo abaixo.
+- Interações grandes, acessíveis por toque e teclado, sem exigir precisão.
+- Evitar estímulos simultâneos excessivos, flashes e sons repentinos.
+- Respeitar prefers-reduced-motion e oferecer controle de som e animação.
+- Preservar todas as falas abaixo. As instruções de cena não são texto
+  a ser exibido ao Murilo.
+
+3. ASSETS E PERSONAGEM MODULAR
+
+Arquivo original: Murilo-Assets.png.
+Grade numerada de 5 colunas por 3 linhas, em ordem de leitura.
+As divisões são desenhadas à mão: verificar os limites reais de cada
+célula em vez de pressupor uma grade perfeitamente uniforme.
+
+ID  | Nome sugerido                  | Conteúdo
+01  | murilo-rosto-sorriso           | Sorriso tranquilo
+02  | murilo-rosto-triste            | Tristeza
+03  | murilo-rosto-serio             | Expressão séria/neutra
+04  | murilo-rosto-surpreso          | Boca aberta, surpresa
+05  | murilo-rosto-feliz             | Sorriso largo, olhos fechados
+06  | murilo-rosto-preocupado        | Preocupação
+07  | murilo-corpo-cumprimento       | Um braço levantado
+08  | murilo-corpo-neutro            | Braços abaixados
+09  | murilo-corpo-salto             | Braços levantados, salto
+10  | murilo-corpo-danca             | Braços dobrados, movimento
+11  | bola-azul                     | Bola azul
+12  | reservado-12                  | Sem desenho visível
+13  | piano-infantil                | Piano de brinquedo
+14  | microfone-infantil            | Microfone com destaque amarelo
+15  | reservado-15                  | Sem desenho visível
+
+Criar script reutilizável de extração, preferencialmente Python/Pillow,
+com mapeamento explícito de coordenadas e nomes. Remover somente bordas
+e números da grade, preservar cores, traços, proporções e transparência.
+Verificar o canal alfa do original. Não remover pixels pretos dos desenhos
+por simples seleção de cor. Se o fundo não for transparente, avaliar
+recorte com máscara adequada. Não alterar o arquivo original.
+Não exportar células vazias como assets utilizáveis.
+
+Criar componente reutilizável MuriloCharacter (ou equivalente segundo
+a arquitetura existente), com rosto e corpo em camadas independentes.
+As 6 expressões e 4 corpos permitem 24 combinações.
+Configurar pontos de ancoragem por sprite, alinhando queixo e pescoço.
+Preservar a proporção chibi; não esticar imagens. A cabeça deve acompanhar
+o movimento geral do corpo e poder balançar independentemente.
+Animar por transform/opacity, sem redesenhar o personagem.
+
+Combinações sugeridas (rosto + corpo):
+01+07: boas-vindas; 01+08: narração; 04+08: surpresa;
+02+08: tristeza; 03+08: seriedade; 06+08: preocupação;
+05+09: comemoração/salto; 05+10: dança.
+O cumprimento pode ser simulado com entrada e balanço suave do personagem;
+o sprite 07 não tem braço separado, portanto não fingir que permite uma
+articulação independente sem criar uma camada adicional.
+Se houver GIFs fornecidos, poderão ser usados nas cenas correspondentes.
+
+4. ÁUDIO
+
+- Procurar abertura-murilo.m4a e demais assets de áudio existentes.
+- Usar a abertura na experiência conforme a estrutura já adotada no projeto.
+- Não presumir que o arquivo contém a narração integral deste roteiro.
+- Preparar suporte opcional a narração por cena, quando gravada pela tia Le.
+- Áudio começa mediante interação explícita; não depender de autoplay.
+- A música Seu Lobato tinha um sítio começa apenas ao tocar no botão.
+- Oferecer pausa e controle de som; evitar sobreposição com narração.
+- Pausar música da fazenda ao sair do capítulo correspondente ou quando
+  outra narração começar. Reiniciar a página deve parar/resetar os áudios.
+- Não baixar gravações ou imagens de terceiros sem autorização; usar
+  arquivos fornecidos e registrar os que estiverem faltando.
+
+5. ROTEIRO COMPLETO POR CENA
+
+Ação padrão entre cenas: o usuário rola para baixo.
+Os IDs abaixo são sugestões para organização e testes.
+
+CENA 01 | abertura
+Texto: Murilo e a grande aventura em 2026
+Visual: título grande arredondado, estrelas e decoração suave.
+
+CENA 02 | era-uma-vez
+Texto: Era uma vez um menino muito especial, que vivia cercado de pessoas que o amavam.
+
+CENA 03 | adivinhe
+Texto: Você consegue adivinhar o nome desse menino?
+Interação: aguardar cerca de 2 a 3 segundos após entrar na viewport e
+revelar Murilo cumprimentando com efeito de plop (GIF, se disponível,
+ou combinação 01+07). Permitir toque para revelar imediatamente.
+Não repetir o temporizador toda vez que houver uma pequena rolagem.
+
+CENA 04 | mumu
+Texto: Isso mesmo! Era o Murilo! Também conhecido como MuMu!
+Visual: palavras em balões coloridos tocáveis.
+Interação: balões estouram ao toque, mantendo o texto revelado e legível.
+Som de pop opcional, sujeito ao controle de som.
+
+CENA 05 | pais
+Texto: Murilo era muito amado pela mamãe e pelo papai, mas sabe de uma coisa? Tem tanta gente que gosta dele que seria difícil colocar todo mundo dentro de uma única história!
+Visual: foto da mãe e do pai do Murilo.
+
+CENAS 06A A 06F | familia
+Apresentar cada familiar individualmente, conforme a rolagem, com sua
+foto e nome. Manter a ordem abaixo. Podem integrar uma mesma seção,
+desde que cada pessoa tenha seu próprio momento de revelação.
+06A: Tinha a vovó Lu [foto da vovó]
+06B: o tio Lucas [foto do Lucas]
+06C: a tia Le [foto da Letícia]
+06D: a tia Rafa [foto da Rafaele]
+06E: o tio Genilson [foto do Genilson]
+06F: e, claro, sua prima Cecília! [foto da Cecília]
+
+CENA 07 | novo-capitulo
+Texto: Certo dia, quando o ano de 2026 começou, Murilo abriu um novo capítulo de sua grande aventura.
+Visual: GIF de Murilo sorrindo para a tela ou personagem 05+08.
+
+CENA 08 | escola
+Texto: Ele foi para o terceiro ano, lá na Capela! Encontrou tantos amiguinhos que, se tentasse contar todos usando os dedos, provavelmente precisaria emprestar as mãos de outras pessoas!
+Visual: foto de Murilo na escola.
+
+CENA 09 | aprendizados
+Texto: E não era só na escola que Murilo aprendia coisas novas. Durante suas aventuras, encontrava muitas tias que lhe ensinavam coisas diferentes e o ajudavam a descobrir um pouquinho mais sobre o mundo.
+Visual: foto de Murilo nas atividades/terapias.
+
+CENA 10 | grande-aventura
+Texto: Mas você sabe qual foi uma das grandes aventuras do MuMu neste ano?
+Visual sugerido: personagem surpreso 04+08.
+
+CENA 11 | dormir-na-escola
+Texto: Ele dormiu na escola, longe da mamãe e do papai! Que aventura, hein, Murilo?
+Visual: foto do evento.
+
+CENA 12A | junho
+Texto: Quando chegou o mês de junho, aconteceu algo muito especial...
+
+CENA 12B | aniversario
+Texto: Era aniversário de quem?
+Texto de revelação: Do Murilo!
+Texto: E lá no Tio Rex, ele comemorou mais um ano de vida!
+Visual: foto do aniversário; personagem 05+09 e confetes suaves opcionais.
+
+CENA 13A | diversao
+Texto: Mas nenhuma grande aventura estaria completa sem músicas, jogos e personagens divertidos.
+
+CENA 13B | musica
+Texto: Se a aventura do Murilo tivesse uma música, qual seria?
+Visual: botão ilustrado com fazendeiro, inspirado em piano infantil.
+Interação: ao tocar, iniciar Seu Lobato tinha um sítio, caso exista áudio
+fornecido. Exibir controle de reprodução. Não usar áudio improvisado de
+outra música. Preparar o componente mesmo se o asset estiver pendente.
+
+CENA 14 | fazenda
+Texto:
+Será que teria uma vaquinha fazendo MUUU?
+Um patinho fazendo QUÁ-QUÁ?
+Ou uma galinha fazendo COCORICÓ?
+É claro! Seu Lobato tinha um sítio!
+Visual: animais ilustrados, se fornecidos. Revelar frases em sequência
+conforme a rolagem. Opcionalmente, animais podem emitir sons ao toque,
+se houver arquivos apropriados e som ativado.
+
+CENA 15 | personagens-favoritos
+Texto: E, entre uma música e outra, Murilo também se divertia com a Galinha Pintadinha e visitava o mundo de Talking Tom. Ele conhecia tantas coisas sobre os jogos da Outfit7 que talvez até o próprio Tom precisasse pedir algumas dicas para ele!
+Visual: Galinha Pintadinha, personagens do Talking Tom e logo Outfit7,
+quando os assets forem fornecidos. Não substituir por imagens arbitrárias.
+
+CENA 16 | passagem-do-tempo
+Texto: E assim foram passando os dias, as semanas e os meses...
+Visual sugerido: calendário ou páginas passando suavemente.
+
+CENA 17 | dias-felizes
+Texto: Alguns dias foram muito divertidos.
+Visual: rosto 05, corpo 09 ou 08.
+
+CENA 18 | dias-chatos
+Texto: Outros foram um pouquinho chatos.
+Visual: rosto 03, corpo 08.
+
+CENA 19 | risadas-e-lagrimas
+Texto: Alguns tiveram risadas, outros tiveram lágrimas.
+Visual: alternar rosto 01 ou 05 e rosto 02, com corpo 08.
+Nas cenas 17 a 19, considerar manter o mesmo personagem visível enquanto
+as expressões mudam ao rolar, sem impedir a navegação.
+
+CENA 20 | crescendo
+Texto: Mas toda grande aventura tem dias diferentes, e MuMu continuou crescendo, aprendendo, brincando e descobrindo coisas novas.
+Visual: microfone (14), piano (13) e violão de brinquedo (pendente).
+Interação opcional: pequenos movimentos ao toque; sons somente se fornecidos.
+Bola azul (11) pode aparecer como elemento de brincadeira adicional.
+
+CENA 21 | dezembro
+Texto: Até que chegou dezembro!
+Texto: E Murilo recebeu uma caixa cheia de pequenas surpresas. A cada dia, havia um novo presente esperando por ele.
+Visual: calendário destacando 31 de dezembro e caixa de presentes.
+
+CENA 22 | presentes
+Texto: Você gostou dos seus presentes, MuMu?
+Visual: personagem 05+09, comemorando.
+
+CENA 23 | ultima-pagina
+Texto: Hoje, porém, chegamos à última página da história de 2026.
+Visual: livro aberto com a última página marcada 2026.
+
+CENA 24 | pergunta
+Texto: Mas não precisa ficar triste! Sabe por quê?
+Visual sugerido: personagem 04+08.
+
+CENA 25 | novo-livro
+Texto: Porque amanhã começa um livro novinho em folha, com 365 páginas esperando para serem preenchidas.
+Visual: livro novo; transição suave de virar página, se viável.
+
+CENA 26 | capa-2027
+Texto: E na capa desse livro está escrito:
+Título da capa: Murilo e as grandes aventuras de 2027!
+Visual: criar asset/componente ilustrado do livro; manter título legível
+em texto acessível, mesmo se também estiver desenhado na capa.
+
+CENA 27 | futuro
+Texto:
+O que será que MuMu vai descobrir?
+Que lugares vai conhecer?
+Quantos amiguinhos vai fazer?
+Quantas músicas vai cantar?
+Quantas vezes vai dar risada?
+Visual: perguntas reveladas uma a uma ao rolar.
+
+CENA 28 | protagonista
+Texto: Ainda não sabemos! Afinal, é você, Murilo, quem vai viver essa história!
+Visual sugerido: personagem 01+07 ou 05+08.
+
+CENA 29 | votos
+Texto: Que nesse novo ano você brinque muito, aprenda coisas novas, faça muitos amigos e tenha um montão de momentos felizes.
+Texto: E nunca se esqueça: em todas essas aventuras, nos dias felizes e também nos dias difíceis, existem muitas pessoas que amam muito você!
+Visual: decoração afetuosa, estrelas e corações discretos.
+
+CENA 30 | preparacao
+Texto: Prepare-se, MuMu!
+Texto: Uma nova aventura vai começar em...
+
+CENAS 31A A 31E | contagem-regressiva
+Cada número ocupa um bloco próprio, em ordem descendente.
+Mostrar um balão grande com número. Ao tocar, estourar o balão e revelar
+a palavra correspondente, que permanece visível.
+31A: balão 5 -> Cinco...
+31B: balão 4 -> Quatro...
+31C: balão 3 -> Três...
+31D: balão 2 -> Dois...
+31E: balão 1 -> Um...
+Permitir continuar rolando mesmo sem estourar todos os balões.
+Cada balão deve ter estado independente e não disparar repetidamente.
+
+CENA 32 | feliz-2027
+Texto: FELIZ 2027, MURILO!
+Visual: estrelas desenhadas e fogos de artifício animados no fundo,
+com confetes suaves. Personagem 05+09 pode comemorar junto.
+Fogos em loop enquanto a cena estiver visível e animação estiver ativa;
+sem flashes intensos, sem som obrigatório e com opção de pausa.
+Botão: Voltar ao início.
+Ao tocar: parar áudios, limpar estados das interações, reiniciar a
+contagem e retornar ao topo, permitindo reviver a história.
+
+6. INVENTÁRIO DE ASSETS PENDENTES
+
+Verificar o repositório antes de classificar qualquer item como ausente.
+- Fotos: pais, vovó Lu, Lucas, Letícia, Rafaele, Genilson, Cecília.
+- Fotos: escola, terapias, dormir na escola, aniversário no Tio Rex.
+- GIFs de Murilo (opcionais, personagem modular é alternativa).
+- Fazendeiro, vaca, pato e galinha.
+- Galinha Pintadinha, Talking Tom e logo Outfit7 (fornecidos pela autora).
+- Violão infantil, calendário, caixa de presentes, livros de 2026 e 2027.
+- Música Seu Lobato tinha um sítio, efeitos sonoros e narrações por cena.
+- Ventilador ilustrado (opcional, ideia adicional para célula livre).
+- Decorações compartilháveis: balões, estrelas, confetes e fogos.
+
+Usar placeholders discretos durante desenvolvimento, sem imagens quebradas.
+Não inventar fotos de familiares ou de eventos reais. Registrar os nomes
+esperados e localização dos arquivos para a autora inserir posteriormente.
+As fotos e áudios pessoais devem permanecer privados: não publicar em
+serviços públicos nem enviar a terceiros sem autorização.
+
+7. IMPLEMENTAÇÃO E VALIDAÇÃO
+
+- Organizar as cenas como componentes ou dados editáveis, conforme stack.
+- Centralizar mapeamento de assets e configurações de animação.
+- Usar IntersectionObserver ou mecanismo equivalente para revelações.
+- Carregar imagens abaixo da dobra sob demanda; reservar dimensões para
+  evitar saltos de layout. Pausar animações fora da viewport.
+- Garantir texto visível mesmo se a animação falhar ou estiver desativada.
+- Elementos interativos devem ser botões semânticos, com rótulos acessíveis,
+  foco visível e área de toque de pelo menos 44 x 44 px.
+- Testar montagem do personagem em todas as combinações utilizadas.
+- Testar rolagem, revelação temporizada, balões, reprodução/pausa de áudio,
+  contagem regressiva, fogos e reinício completo.
+- Testar celular estreito, tablet e desktop; verificar ausência de overflow
+  horizontal, imagens quebradas e erros de console.
+- Testar sem áudio, com redução de movimento e com assets opcionais ausentes.
+- Executar testes, lint e build disponíveis no projeto.
+- Não alterar outras páginas sem necessidade.
+
+8. ENTREGA ESPERADA DO CODEX
+
+Implementar a página no projeto existente (não apenas propor código).
+Ao finalizar, informar arquivos criados/alterados, rota da página,
+assets extraídos, assets ainda pendentes, testes executados e eventuais
+limitações. Não declarar como concluída uma interação que não foi testada.
+
+OBSERVAÇÃO: o roteiro assume que a página será aberta em 31/12/2026.
+As expressões, combinações, IDs, duração da revelação e comportamentos
+opcionais são sugestões de implementação e podem ser ajustados mantendo
+a história e os desenhos originais.

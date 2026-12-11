@@ -25,3 +25,45 @@ h1,h2,p,button{font-family:inherit;text-shadow:.3px .35px .4px #38373324;filter:
 .seven-stars span{color:#514b40;text-shadow:1px 0 #514b4040;font-weight:500}
 .new-year{font-weight:600;transform:rotate(-3deg)}.new-year em{color:#3e3b35;font-style:normal}
 .ending #wish{font-size:1.65rem}.ending #ending-name{font-size:1.5rem;font-style:normal}
+
+/* Static landing when no recipient is selected */
+.landing-page{min-height:100vh;display:grid;place-items:center;padding:2rem;text-align:center;background:#f8f7f2 url('assets/paper.svg') repeat;color:#345849}
+.landing-brand h1{margin:0;font:600 clamp(3rem,9vw,5rem)/1 Caveat,'Segoe Print',cursive;letter-spacing:-.035em}
+.landing-brand p{margin:.9rem 0 0;color:#77746e;font:500 .78rem/1.5 system-ui,sans-serif;letter-spacing:.07em}
+.landing-brand a{color:inherit;text-decoration:none}
+.landing-brand a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Public holiday arrival page */
+.countdown-page{position:relative;z-index:1;isolation:isolate;display:grid;place-items:center;width:100%;min-height:100vh;min-height:100svh;overflow-x:hidden;padding:clamp(1rem,4vw,3rem);background:#182a25;color:#f5f0df}
+.countdown-page h1,.countdown-page p{filter:none;text-shadow:none}
+.holiday-video,.video-wash{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;pointer-events:none}
+.holiday-video{z-index:-2;object-fit:cover;object-position:center;transform:scaleX(-1);background:#25362f}
+.video-wash{z-index:-1;background:linear-gradient(180deg,#10242112 0%,#10242138 100%),linear-gradient(90deg,#0b17120c,transparent 30%,transparent 70%,#0b17120c)}
+.countdown-card{position:relative;z-index:1;width:min(100%,620px);padding:clamp(1.7rem,4vw,3rem) clamp(1.2rem,5vw,3.8rem);text-align:center;color:#3d4038;border:1px solid #fff9;border-radius:18px;background:linear-gradient(145deg,#fff8e6d9,#efe4cce0);box-shadow:0 18px 55px #07120f45,0 1px 0 #ffffffa0 inset;backdrop-filter:blur(12px) saturate(110%);-webkit-backdrop-filter:blur(12px) saturate(110%);animation:card-enter .9s cubic-bezier(.2,.8,.2,1) both}
+.envelope-card:before{content:"";position:absolute;z-index:0;top:0;left:0;right:0;height:9px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#8e302d,#c64d45 48%,#a23a35);box-shadow:0 2px 8px #4b17152e}
+.envelope-card:after{content:"";position:absolute;z-index:0;top:9px;left:0;right:0;height:78px;pointer-events:none;background:linear-gradient(32deg,transparent 49.3%,#8c74514a 50%,transparent 50.7%) left top/50% 100% no-repeat,linear-gradient(-32deg,transparent 49.3%,#8c74514a 50%,transparent 50.7%) right top/50% 100% no-repeat}
+.envelope-card>*{position:relative;z-index:1}
+.card-topline{display:flex;align-items:center;justify-content:center;gap:.65rem;color:#786b58;font:500 .68rem/1.3 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.seal{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:#fff3e8;background:#b7504b;font:600 1rem/1 Georgia,serif;box-shadow:0 2px 5px #6e342633}
+.eyebrow{margin:1.35rem 0 .15rem;color:#9b6555;font:500 .7rem/1.5 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+#holiday-title{margin:0 0 .5rem;color:#345849;font:600 clamp(3.2rem,9vw,5.4rem)/1.03 Caveat,'Segoe Print',cursive;letter-spacing:-.04em}
+.countdown-message{margin:0;color:#51584c;font:500 clamp(1.55rem,4.4vw,2.05rem)/1.3 Caveat,'Segoe Print',cursive}
+.countdown{display:flex;justify-content:center;align-items:center;gap:clamp(.55rem,3vw,1.6rem);margin:clamp(1.5rem,4vw,2.2rem) 0 1.15rem;font-family:system-ui,sans-serif}
+.countdown div{display:flex;min-width:clamp(4.2rem,14vw,6.8rem);flex-direction:column;align-items:center;gap:.2rem}
+.countdown strong{color:#425f4e;font-size:clamp(2.2rem,7.6vw,4rem);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.07em;line-height:1}
+.countdown span{color:#77776e;font-size:clamp(.65rem,2vw,.78rem);letter-spacing:.14em;text-transform:uppercase}
+.countdown i{margin-top:-1rem;color:#bd655a;font:400 1.7rem/1 Caveat,cursive}
+.return-note{max-width:440px;margin:0 auto;color:#555d53;font:500 clamp(1.4rem,4vw,1.8rem)/1.3 Caveat,'Segoe Print',cursive}
+.arrival-note{display:flex;justify-content:center;align-items:center;gap:.55rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid #84765b38;color:#777b70;font:500 .72rem/1.5 system-ui,sans-serif;letter-spacing:.035em}
+.arrival-note time{color:#556f5b;font-weight:650}
+.arrival-dot{width:7px;height:7px;border-radius:50%;background:#b7504b;box-shadow:0 0 0 4px #b7504b18}
+.scene-caption{position:absolute;z-index:1;right:1.4rem;bottom:1rem;left:1.4rem;margin:0;text-align:center;color:#fff;font:500 .72rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-shadow:0 1px 7px #1e352a;text-transform:uppercase}
+.music-widget{position:fixed;z-index:3;left:1rem;bottom:3.3rem;width:min(320px,calc(100vw - 2rem));font:500 .78rem/1.3 system-ui,sans-serif}
+.music-widget summary{display:flex;align-items:center;gap:.55rem;width:max-content;min-height:40px;padding:.55rem .9rem;border:1px solid #ffffff6b;border-radius:999px;background:#172a25b8;color:#fff8e8;box-shadow:0 5px 18px #07120f38;backdrop-filter:blur(10px);cursor:pointer;list-style:none}
+.music-widget summary::-webkit-details-marker{display:none}
+.music-widget summary span{font-size:1.1rem;color:#e6c57d}
+.music-widget[open] summary{margin-bottom:.5rem}
+.music-widget iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;box-shadow:0 10px 28px #07120f45}
+@keyframes card-enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.countdown-page{padding:1rem}.countdown-card{padding:1.5rem 1rem;border-radius:14px}#holiday-title{font-size:clamp(2.3rem,8.5vw,3.2rem)}.card-topline{font-size:.58rem;letter-spacing:.12em}.eyebrow{margin-top:1rem;font-size:.62rem}.countdown{gap:.45rem;margin:1.1rem 0 .85rem}.countdown div{min-width:clamp(3.6rem,14vw,5rem)}.arrival-note{flex-wrap:wrap;margin-top:1rem;padding-top:.8rem}.scene-caption{font-size:.58rem;bottom:.65rem}.music-widget{left:.75rem;bottom:3rem;width:min(320px,calc(100vw - 1.5rem))}}
+@media(prefers-reduced-motion:reduce){.countdown-card{animation:none}}

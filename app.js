@@ -1,10 +1,86 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-');
-let key = normalize(new URLSearchParams(location.search).get('protagonista') || '');
-if (key === 'ana-flavia') key = 'ana';
+const recipientIds = {
+  'im2i23PBd62WCpZkcpnp9Q': 'luzia',
+  '8JYf4utNwV3tVsW0RXp25w': 'ana',
+  'zNCTY8foOsX4EwKRnRa6-A': 'lucas',
+  'kBfVXeXo2gwOFmlu36o9Jg': 'murilo',
+  'Flc_cUkivRxr6G5U6CiMHg': 'rafaele',
+  '-QqEuSCcnDtH8sod8eI7BQ': 'genilson',
+  'uwJENzo7_53qTTOfOnGdkg': 'cecilia'
+};
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || '';
+const adminMode = params.get('u') === 'admin';
+const key = recipientIds[id] || '';
 const story = Object.hasOwn(window.STORIES, key) ? window.STORIES[key] : null;
+const revealAt = new Date('2026-12-31T10:30:00-03:00');
+const hasRecipient = Boolean(key);
+const publicCountdown = !adminMode && hasRecipient && Date.now() < revealAt.getTime();
+const showLanding = !hasRecipient;
+if (showLanding) {
+  document.querySelector('.paper').hidden = true;
+  $('landing-page').hidden = false;
+  document.title = 'Projeto Natal';
+  return;
+}
+if (publicCountdown) {
+  const page = $('countdown-page');
+  page.hidden = false;
+  document.querySelector('.paper').hidden = true;
+  document.title = 'Boas festas! — Uma mensagem está a caminho';
+  $('recipient-name').textContent = story?.name || 'pessoa querida';
+  const units = { days: $('days'), hours: $('hours'), minutes: $('minutes') };
+  const targetMs = revealAt.getTime();
+  const updateCountdown = () => {
+    const remaining = targetMs - Date.now();
+    if (remaining <= 0) { location.reload(); return; }
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    units.days.textContent = String(days).padStart(2, '0');
+    units.hours.textContent = String(hours).padStart(2, '0');
+    units.minutes.textContent = String(minutes).padStart(2, '0');
+    units.days.parentElement.setAttribute('aria-label', `${days} dias`);
+    units.hours.parentElement.setAttribute('aria-label', `${hours} horas`);
+    units.minutes.parentElement.setAttribute('aria-label', `${minutes} minutos`);
+  };
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  const holidayVideo = $('holiday-video');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setVideoSpeed = () => { holidayVideo.playbackRate = 0.5; };
+  holidayVideo.loop = true;
+  holidayVideo.addEventListener('loadedmetadata', setVideoSpeed, { once: true });
+  setVideoSpeed();
+  if (reducedMotion) {
+    holidayVideo.pause();
+    holidayVideo.removeAttribute('autoplay');
+  } else {
+    holidayVideo.play().catch(() => {
+      // O poster continua visível se o navegador bloquear a reprodução automática.
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) holidayVideo.pause();
+      else holidayVideo.play().catch(() => {});
+    });
+  }
+  return;
+}
+document.getElementById('countdown-page').hidden = true;
+if (key === 'murilo' && story) {
+  import('./murilo.js')
+    .then(({ startMurilo }) => startMurilo(story.greetingAudio))
+    .catch(error => {
+      console.error(error);
+      $('dedication').textContent = 'Não foi possível abrir a história do Murilo.';
+      $('start').hidden = true;
+      $('greeting').hidden = true;
+    });
+  return;
+}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const greetingText = 'Oi! Tenho uma mensagem para você, aperte no play para iniciar!';
 let chapter = 0, context, timer, playing = false, frame = 0, writingTimer, drawingTimer, stopResize = () => {};

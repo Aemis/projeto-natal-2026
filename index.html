@@ -6,6 +6,34 @@
 <link rel="stylesheet" href="styles.css"><script src="stories.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
+<main id="countdown-page" class="countdown-page" hidden>
+  <video id="holiday-video" class="holiday-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/fundo-poster.jpg" aria-hidden="true">
+    <source src="assets/images/fundo.mp4" type="video/mp4">
+  </video>
+  <div class="video-wash" aria-hidden="true"></div>
+  <section class="countdown-card envelope-card" aria-labelledby="holiday-title">
+    <div class="card-topline"><span class="seal" aria-hidden="true">✦</span><span>uma carta especial está a caminho</span></div>
+    <p class="eyebrow">Correspondência de fim de ano</p>
+    <h1 id="holiday-title">Olá, <span id="recipient-name">pessoa querida</span>!</h1>
+    <p class="countdown-message">A pomba do ano novo ainda não chegou!<br>Ela deve chegar em:</p>
+    <div class="countdown" role="timer" aria-live="off">
+      <div><strong id="days">00</strong><span>dias</span></div><i>:</i><div><strong id="hours">00</strong><span>horas</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutos</span></div>
+    </div>
+    <p class="return-note">Volte aqui para ler uma mensagem especial feita com muito carinho para você!</p>
+    <div class="arrival-note"><span class="arrival-dot"></span>Entrega prevista para <time datetime="2026-12-31T10:30:00-03:00">31 de dezembro, às 10h30</time></div>
+  </section>
+  <p class="scene-caption" id="scene-caption">A pomba está cruzando a cidade com uma carta feita para você &lt;3</p>
+  <details class="music-widget">
+    <summary><span aria-hidden="true">♫</span> Trilha sonora</summary>
+    <iframe title="Ouvir a trilha sonora no Spotify" src="https://open.spotify.com/embed/track/0ibIZVuRBjKgDBdjGCLJYn?utm_source=generator&theme=0" width="320" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </details>
+</main>
+<main id="landing-page" class="landing-page" hidden>
+  <div class="landing-brand">
+    <h1>Projeto Natal</h1>
+    <p>by <a href="mailto:lecmsena@gmail.com">lecmsena@gmail.com</a> @ 2026</p>
+  </div>
+</main>
 <svg class="texture-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <filter id="graphite" x="-8%" y="-8%" width="116%" height="116%">
 <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" result="grain"/>
