@@ -67,7 +67,13 @@ if (!adminMode && Date.now() < revealAt.getTime()) {
 const openingEndpoint = 'https://natal-2026-avisos.aemith.workers.dev/abertura';
 const notifyOpening = !adminMode && location.origin === 'https://aemis.github.io';
 const music = $('music');
-music.volume = 0.5;
+const musicLevel = 0.3;
+let audioContext;
+try {
+  music.volume = musicLevel;
+} catch {
+  // Alguns navegadores deixam o volume sob controle exclusivo do aparelho.
+}
 const viewer = $('viewer');
 const folder = story.folder || story.name;
 document.querySelector('.paper').hidden = false;
@@ -179,6 +185,23 @@ function updateSoundButton(label) {
   button.setAttribute('aria-label', label);
 }
 function playMusic() {
+  // Crie o grafo no toque do usuário e somente se o volume nativo foi ignorado.
+  if (!audioContext && Math.abs(music.volume - musicLevel) > 0.001) {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (AudioEngine) {
+      try {
+        const context = new AudioEngine();
+        const gain = context.createGain();
+        gain.gain.value = musicLevel;
+        gain.connect(context.destination);
+        context.createMediaElementSource(music).connect(gain);
+        audioContext = context;
+      } catch {
+        // Se o aparelho não permitir o ajuste, mantenha o controle de pausa.
+      }
+    }
+  }
+  if (audioContext) audioContext.resume().catch(() => {});
   music.play().catch(() => updateSoundButton('Tentar ligar som'));
 }
 music.onplay = music.onpause = () => {
