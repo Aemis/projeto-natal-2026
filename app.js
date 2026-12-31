@@ -65,6 +65,7 @@ if (!adminMode && Date.now() < revealAt.getTime()) {
 }
 
 const music = $('music');
+music.volume = 0.75;
 const viewer = $('viewer');
 const folder = story.folder || story.name;
 document.querySelector('.paper').hidden = false;
