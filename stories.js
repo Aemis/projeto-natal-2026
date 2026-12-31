@@ -1,213 +1,23 @@
-// Textos provisórios. drawing: caminho do seu desenho; music: caminho do MP3.
-// greetingAudio: gravação opcional da frase de boas-vindas.
-window.STORIES = {
-  "luzia": {
-    "name": "Luzia",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-luzia.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Luzia, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "ana": {
-    "name": "Ana Flávia",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-ana.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Ana Flávia, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "lucas": {
-    "name": "Lucas",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-lucas.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Lucas, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "murilo": {
-    "name": "Murilo",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-murilo.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Murilo, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "rafaele": {
-    "name": "Rafaele",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-rafaele.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Rafaele, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "genilson": {
-    "name": "Genilson",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-genilson.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Genilson, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "cecilia": {
-    "name": "Cecília",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "assets/audio/abertura-cecilia.m4a",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Cecília, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "raphael": {
-    "name": "Raphael",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Raphael, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "louise": {
-    "name": "Louise",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Louise, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "heitor": {
-    "name": "Heitor",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Heitor, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  },
-  "alea": {
-    "name": "Alea",
-    "drawing": "",
-    "music": "",
-    "greetingAudio": "",
-    "wish": "Que 2027 traga muitas histórias bonitas para viver.",
-    "chapters": [
-      {
-        "text": "Alea, esta página está esperando a sua história.",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "text": "Aqui virá o próximo trecho, escrito com carinho especialmente para você.",
-        "image": "",
-        "imageAlt": ""
-      }
-    ]
-  }
+// Os tokens já estão nos QR codes impressos.
+const recipients = {
+  'im2i23PBd62WCpZkcpnp9Q': {name: 'Luzia'},
+  '8JYf4utNwV3tVsW0RXp25w': {name: 'Ana Flávia', folder: 'Ana_Flavia'},
+  'zNCTY8foOsX4EwKRnRa6-A': {name: 'Lucas', lastExtension: 'jpg'},
+  'kBfVXeXo2gwOFmlu36o9Jg': {name: 'Murilo'},
+  'Flc_cUkivRxr6G5U6CiMHg': {name: 'Rafaele'},
+  '-QqEuSCcnDtH8sod8eI7BQ': {name: 'Genilson'},
+  'uwJENzo7_53qTTOfOnGdkg': {name: 'Cecília', folder: 'Cecilia', text: 'Cecília'}
 };
+
+async function readLetter(recipient) {
+  const file = recipient.text || recipient.folder || recipient.name;
+  const response = await fetch(`assets/texts/${file}.md`, {cache: 'no-cache'});
+  if (!response.ok) throw new Error('Carta indisponível');
+  const parts = (await response.text()).replaceAll('&#x20;', ' ').split(/^\[([A-Z_0-9]+)\]\s*$/gm);
+  const fields = {};
+  for (let i = 1; i < parts.length; i += 2) fields[parts[i]] = parts[i + 1].trim();
+  const required = ['NOME','MUSICA','SAUDACAO','SOBRE','TITULO_2026','TEXTO_2026',
+                    'TITULO_2027','TEXTO_2027','MENSAGEM_FINAL','DESPEDIDA','ASSINATURA'];
+  if (required.some(key => !fields[key])) throw new Error('Carta incompleta');
+  return fields;
+}

@@ -7,7 +7,7 @@
 </head>
 <body>
 <main id="countdown-page" class="countdown-page" hidden>
-  <video id="holiday-video" class="holiday-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/fundo-poster.jpg" aria-hidden="true">
+  <video id="holiday-video" class="holiday-video" muted loop playsinline preload="metadata" poster="assets/images/fundo-poster.jpg" aria-hidden="true">
     <source src="assets/images/fundo.mp4" type="video/mp4">
   </video>
   <div class="video-wash" aria-hidden="true"></div>
@@ -17,12 +17,13 @@
     <h1 id="holiday-title">Olá, <span id="recipient-name">pessoa querida</span>!</h1>
     <p class="countdown-message">A pomba do ano novo ainda não chegou!<br>Ela deve chegar em:</p>
     <div class="countdown" role="timer" aria-live="off">
-      <div><strong id="days">00</strong><span>dias</span></div><i>:</i><div><strong id="hours">00</strong><span>horas</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutos</span></div>
+      <div><strong id="days">00</strong><span>dias</span></div><i>:</i><div><strong id="hours">00</strong><span>horas</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutos</span></div><i>:</i>
+      <div><strong id="seconds">00</strong><span>segundos</span></div>
     </div>
     <p class="return-note">Volte aqui para ler uma mensagem especial feita com muito carinho para você!</p>
     <div class="arrival-note"><span class="arrival-dot"></span>Entrega prevista para <time datetime="2026-12-31T10:30:00-03:00">31 de dezembro, às 10h30</time></div>
   </section>
-  <p class="scene-caption" id="scene-caption">A pomba está cruzando a cidade com uma carta feita para você &lt;3</p>
+  <p class="scene-caption">A pomba está cruzando a cidade com uma carta feita para você &lt;3</p>
   <details class="music-widget">
     <summary><span aria-hidden="true">♫</span> Trilha sonora</summary>
     <iframe title="Ouvir a trilha sonora no Spotify" src="https://open.spotify.com/embed/track/0ibIZVuRBjKgDBdjGCLJYn?utm_source=generator&theme=0" width="320" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -34,35 +35,34 @@
     <p>by <a href="mailto:lecmsena@gmail.com">lecmsena@gmail.com</a> @ 2026</p>
   </div>
 </main>
-<svg class="texture-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<filter id="graphite" x="-8%" y="-8%" width="116%" height="116%">
-<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" result="grain"/>
-<feColorMatrix in="grain" type="saturate" values="0"/>
-<feComponentTransfer><feFuncA type="table" tableValues=".3 .85"/></feComponentTransfer>
-<feComposite in2="SourceGraphic" operator="in" result="dust"/>
-<feBlend in="SourceGraphic" in2="dust" mode="multiply"/>
-<feDisplacementMap in="SourceGraphic" in2="grain" scale=".65" xChannelSelector="R" yChannelSelector="G"/>
-</filter></defs></svg>
-<canvas id="fireworks" aria-hidden="true"></canvas>
-<main class="paper">
-<section id="welcome" class="screen opening">
-<p id="dedication"></p>
-<button id="start" class="play" aria-label="Play: iniciar minha história"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hatching" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M0 0V3" stroke="currentColor" stroke-width="2" opacity=".7"/></pattern></defs><path d="M36 24 Q56 36 76 50 Q57 63 36 77 Q37 52 36 24Z" fill="url(#hatching)" stroke="currentColor" stroke-width="1.4"/><path d="M38 26 L74 51 L37 74 Z" fill="none" stroke="currentColor" stroke-width=".45" opacity=".5"/></svg></button>
-<h1>Oi! Tenho uma mensagem para você,<br>aperte no play para iniciar!</h1>
-<button id="greeting" class="quiet">Ouvir boas-vindas</button>
-<p id="voice-status" class="status" role="status"></p>
-</section>
-<section id="story" class="screen" hidden>
-<div id="drawing" class="drawing"><img id="portrait" hidden alt=""><p id="drawing-placeholder" class="placeholder"></p></div>
-<div id="written-pages"></div>
-<div class="navigation"><button id="next" class="ink-button">Continuar</button></div>
-</section>
-<section id="ending" class="screen ending" hidden>
-<div id="seven-stars" class="seven-stars" aria-label="Sete estrelas"></div>
-<p id="ending-name"></p><h2 class="new-year" tabindex="-1">Feliz <em>2027</em></h2>
-<p id="wish"></p><button id="restart" class="quiet">Ler de novo</button>
-</section>
+<main class="paper" hidden>
+  <section id="welcome" class="opening">
+    <h1 id="dedication"></h1>
+    <p id="intro" role="status">Abrindo sua carta…</p>
+    <div class="play-group">
+      <button id="start" aria-describedby="music-note" disabled class="play" aria-label="Play: iniciar minha história"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hatching" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M0 0V3" stroke="currentColor" stroke-width="2" opacity=".7"/></pattern></defs><path d="M36 24 Q56 36 76 50 Q57 63 36 77 Q37 52 36 24Z" fill="url(#hatching)" stroke="currentColor" stroke-width="1.4"/><path d="M38 26 L74 51 L37 74 Z" fill="none" stroke="currentColor" stroke-width=".45" opacity=".5"/></svg></button>
+      <small id="music-note">🎧 Esse site tem música. Use um fone de ouvido... se quiser</small>
+    </div>
+  </section>
+  <article id="letter" hidden>
+    <header>
+      <h1 id="salutation" tabindex="-1"></h1>
+      <img class="chibi" id="hello" alt="Letícia dando oi">
+    </header>
+    <div id="chapters"></div>
+    <footer>
+      <img class="chibi" id="bye" loading="lazy" alt="Letícia comemorando a virada do ano">
+      <h2 id="wish"></h2>
+      <p id="farewell"></p>
+      <p id="signature"></p>
+      <button id="restart">↑ Voltar ao início</button>
+    </footer>
+  </article>
 </main>
-<button id="sound" class="sound quiet" aria-pressed="false" hidden>Som desligado</button>
-<audio id="music" loop preload="none"></audio><audio id="greeting-audio" preload="none"></audio>
+<button id="sound" hidden aria-label="Ligar som" title="Ligar som">🔊</button>
+<dialog id="viewer" aria-label="Foto ampliada">
+<button id="close-photo" aria-label="Fechar foto" autofocus>×</button>
+<img id="full-photo" alt="">
+</dialog>
+<audio id="music" loop preload="none"></audio>
 </body></html>

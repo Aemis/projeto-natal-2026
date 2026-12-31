@@ -1,61 +1,55 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const recipientIds = {
-  'im2i23PBd62WCpZkcpnp9Q': 'luzia',
-  '8JYf4utNwV3tVsW0RXp25w': 'ana',
-  'zNCTY8foOsX4EwKRnRa6-A': 'lucas',
-  'kBfVXeXo2gwOFmlu36o9Jg': 'murilo',
-  'Flc_cUkivRxr6G5U6CiMHg': 'rafaele',
-  '-QqEuSCcnDtH8sod8eI7BQ': 'genilson',
-  'uwJENzo7_53qTTOfOnGdkg': 'cecilia'
-};
 const params = new URLSearchParams(location.search);
 const id = params.get('id') || '';
 const adminMode = params.get('u') === 'admin';
-const key = recipientIds[id] || '';
-const story = Object.hasOwn(window.STORIES, key) ? window.STORIES[key] : null;
+const story = Object.hasOwn(recipients, id) ? recipients[id] : null;
 const revealAt = new Date('2026-12-31T10:30:00-03:00');
-const hasRecipient = Boolean(key);
-const publicCountdown = !adminMode && hasRecipient && Date.now() < revealAt.getTime();
-const showLanding = !hasRecipient;
-if (showLanding) {
-  document.querySelector('.paper').hidden = true;
+if (!story) {
   $('landing-page').hidden = false;
   document.title = 'Projeto Natal';
   return;
 }
-if (publicCountdown) {
+if (!adminMode && Date.now() < revealAt.getTime()) {
   const page = $('countdown-page');
   page.hidden = false;
-  document.querySelector('.paper').hidden = true;
   document.title = 'Boas festas! — Uma mensagem está a caminho';
-  $('recipient-name').textContent = story?.name || 'pessoa querida';
-  const units = { days: $('days'), hours: $('hours'), minutes: $('minutes') };
+  $('recipient-name').textContent = story.name;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const units = [
+    [$('days'), 'dias'], [$('hours'), 'horas'],
+    [$('minutes'), 'minutos'], [$('seconds'), 'segundos']
+  ];
   const targetMs = revealAt.getTime();
-  const updateCountdown = () => {
+  function updateCountdown() {
     const remaining = targetMs - Date.now();
     if (remaining <= 0) { location.reload(); return; }
-    const days = Math.floor(remaining / 86400000);
-    const hours = Math.floor((remaining % 86400000) / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    units.days.textContent = String(days).padStart(2, '0');
-    units.hours.textContent = String(hours).padStart(2, '0');
-    units.minutes.textContent = String(minutes).padStart(2, '0');
-    units.days.parentElement.setAttribute('aria-label', `${days} dias`);
-    units.hours.parentElement.setAttribute('aria-label', `${hours} horas`);
-    units.minutes.parentElement.setAttribute('aria-label', `${minutes} minutos`);
-  };
+    const total = Math.ceil(remaining / 1000);
+    const values = [Math.floor(total / 86400), Math.floor(total / 3600) % 24,
+      Math.floor(total / 60) % 60, total % 60];
+    units.forEach(([element, label], index) => {
+      const value = String(values[index]).padStart(2, '0');
+      if (element.textContent === value && element.parentElement.hasAttribute('aria-label')) return;
+      element.textContent = value;
+      element.parentElement.setAttribute('aria-label', values[index] + ' ' + label);
+      if (element.id === 'seconds' && !reducedMotion.matches) {
+        element.animate?.([
+          {transform: 'translateY(-28%)', opacity: 0},
+          {transform: 'translateY(0)', opacity: 1}
+        ], {duration: 270, easing: 'ease-out'});
+      }
+    });
+    window.setTimeout(updateCountdown, remaining % 1000 || 1000);
+  }
   updateCountdown();
-  window.setInterval(updateCountdown, 1000);
 
   const holidayVideo = $('holiday-video');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const setVideoSpeed = () => { holidayVideo.playbackRate = 0.5; };
   holidayVideo.loop = true;
   holidayVideo.addEventListener('loadedmetadata', setVideoSpeed, { once: true });
   setVideoSpeed();
-  if (reducedMotion) {
+  if (reducedMotion.matches) {
     holidayVideo.pause();
     holidayVideo.removeAttribute('autoplay');
   } else {
@@ -69,116 +63,130 @@ if (publicCountdown) {
   }
   return;
 }
-document.getElementById('countdown-page').hidden = true;
-if (key === 'murilo' && story) {
-  import('./murilo.js')
-    .then(({ startMurilo }) => startMurilo(story.greetingAudio))
-    .catch(error => {
-      console.error(error);
-      $('dedication').textContent = 'Não foi possível abrir a história do Murilo.';
-      $('start').hidden = true;
-      $('greeting').hidden = true;
-    });
-  return;
-}
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const greetingText = 'Oi! Tenho uma mensagem para você, aperte no play para iniciar!';
-let chapter = 0, context, timer, playing = false, frame = 0, writingTimer, drawingTimer, stopResize = () => {};
+
 const music = $('music');
-if (!story) {
- $('dedication').textContent = key ? 'Não encontramos esta história.' : 'Uma história para cada protagonista.';
- document.querySelector('h1').textContent = 'Abra o link do seu QR code para encontrar sua mensagem.';
- $('start').hidden = true; $('greeting').hidden = true; return;
+const viewer = $('viewer');
+const folder = story.folder || story.name;
+document.querySelector('.paper').hidden = false;
+document.title = `Uma carta para ${story.name}`;
+$('dedication').textContent = `Olá, ${story.name}!`;
+
+function photo(file, description, style) {
+  const button = document.createElement('button');
+  button.className = style;
+  button.setAttribute('aria-label', 'Ampliar foto — ' + description);
+  const image = new Image();
+  image.loading = 'lazy';
+  image.alt = description;
+  image.src = 'assets/photos/' + file;
+  button.append(image);
+  button.onclick = () => {
+    $('full-photo').src = image.src;
+    $('full-photo').alt = description;
+    viewer.showModal();
+  };
+  return button;
 }
-$('dedication').textContent = `Para ${story.name}`;
-if (story.music) music.src = story.music;
-if (story.greetingAudio) $('greeting-audio').src = story.greetingAudio;
-else $('greeting').hidden = true;
-function stopVoice() { if ('speechSynthesis' in window) speechSynthesis.cancel(); $('greeting-audio').pause(); }
-$('greeting').onclick = async () => {
- stopVoice();
- if (story.greetingAudio) {
-   try { $('greeting-audio').currentTime = 0; await $('greeting-audio').play(); }
-   catch { $('voice-status').textContent = 'Não foi possível tocar a narração.'; }
- } else $('voice-status').textContent = 'A gravação de boas-vindas será adicionada em breve.';
-};
-async function setSound(on) {
- try {
-  if (on) {
-   if (story.music) await music.play();
-   else {
-    context ||= new (window.AudioContext || window.webkitAudioContext)();
-    await context.resume();
-    const notes = [261.63,329.63,392,523.25,392,329.63,293.66,392]; let note = 0;
-    const play = () => {
-     const oscillator = context.createOscillator(), gain = context.createGain();
-     oscillator.frequency.value = notes[note++ % notes.length];
-     gain.gain.setValueAtTime(0,context.currentTime); gain.gain.linearRampToValueAtTime(.035,context.currentTime+.04);
-     gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+1.8);
-     oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime+2);
-    }; play(); timer = setInterval(play,850);
-   }
-  } else { music.pause(); clearInterval(timer); if(context) await context.suspend(); }
-  playing = on; $('sound').textContent = on ? 'Desligar som' : 'Ligar som'; $('sound').setAttribute('aria-pressed',String(on));
- } catch { playing = false; clearInterval(timer); $('sound').textContent = 'Tentar ligar som'; $('sound').setAttribute('aria-pressed','false'); }
-}
-$('sound').onclick = () => setSound(!playing);
-function show(id) { ['welcome','story','ending'].forEach(name => $(name).hidden = name !== id); }
-function writeNext() {
- const item = story.chapters[chapter];
- const paragraph = document.createElement('p'); paragraph.className = 'written-part writing';
- $('written-pages').append(paragraph); $('next').disabled = true;
- // Keep the complete text accessible while revealing its visual copy.
- paragraph.setAttribute('aria-label', item.text);
- const ink = document.createElement('span'); ink.setAttribute('aria-hidden','true'); paragraph.append(ink);
- let position = 0; const letters = Array.from(item.text);
- function finish() {
-  clearInterval(writingTimer); paragraph.classList.remove('writing'); $('next').disabled = false;
-  if(item.image) { const image = document.createElement('img'); image.className = 'chapter-image'; image.src = item.image; image.alt = item.imageAlt || ''; $('written-pages').append(image); }
-  $('next').textContent = chapter === story.chapters.length-1 ? 'Ver meu céu' : 'Continuar';
- }
- if(reduced) { ink.textContent = item.text; finish(); }
- else writingTimer = setInterval(() => { ink.textContent += letters[position++]; if(position >= letters.length) finish(); },45);
- paragraph.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});
-}
-function begin() {
- stopVoice(); show('story'); $('sound').hidden = false;
- if(!playing) setSound(true);
- $('written-pages').replaceChildren(); chapter = 0; $('next').disabled = true;
- const portrait = $('portrait'); $('drawing-placeholder').textContent = '';
- portrait.hidden = !story.drawing;
- if(story.drawing) {
-  portrait.onload = () => { $('drawing').classList.remove('revealing'); void portrait.offsetWidth; $('drawing').classList.add('revealing'); drawingTimer = setTimeout(writeNext,reduced?0:4200); };
-  portrait.onerror = () => { portrait.hidden = true; $('drawing-placeholder').textContent = 'O desenho não pôde ser carregado.'; writeNext(); };
-  portrait.alt = `Desenho de ${story.name}`; portrait.src = story.drawing;
- } else { $('drawing-placeholder').textContent = `O desenho de ${story.name} aparecerá aqui.`; writeNext(); }
-}
-$('start').onclick = begin;
-$('next').onclick = () => {
- if(chapter < story.chapters.length-1) { chapter++; writeNext(); return; }
- show('ending'); $('ending-name').textContent = `Para ${story.name}, com carinho`; $('wish').textContent = story.wish;
- $('seven-stars').replaceChildren(...Array.from({length:7},(_,i) => { const star = document.createElement('span'); star.textContent = '✦'; star.style.animationDelay = `${i*.4}s`; return star; }));
- document.querySelector('.new-year').focus({preventScroll:true});
- if(!reduced) fireworks();
-};
-$('restart').onclick = () => { cancelAnimationFrame(frame); stopResize(); clearInterval(writingTimer); clearTimeout(drawingTimer); const canvas=$('fireworks'); canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height); begin(); };
-  function fireworks() {
-    const canvas = $('fireworks'), ctx = canvas.getContext('2d');
-    let particles = [], last = 0, began = performance.now();
-    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
-    resize(); stopResize(); stopResize = () => window.removeEventListener('resize', resize); window.addEventListener('resize', resize, { passive: true });
-    function draw(now) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (now - last > 1000 && now - began < 18000) {
-        last = now; const x = canvas.width * (.15 + Math.random() * .7), y = canvas.height * (.15 + Math.random() * .5);
-        for (let i = 0; i < 48; i++) { const angle = Math.random() * Math.PI * 2, speed = Math.random() * 2.5 + .5; particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,hue:0}); }
-      }
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) { p.x += p.vx; p.y += p.vy; p.vy += .012; p.life -= .012; ctx.fillStyle = `rgba(65,62,56,${p.life * .7})`; ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,Math.PI*2); ctx.fill(); }
-      if (now - began < 20000) frame = requestAnimationFrame(draw);
-      else { ctx.clearRect(0,0,canvas.width,canvas.height); window.removeEventListener('resize', resize); }
-    }
-    frame = requestAnimationFrame(draw);
+
+function chapter(text, first, year, title) {
+  const section = document.createElement('section');
+  if (year) {
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    section.append(heading);
   }
-document.addEventListener('visibilitychange', () => { if(document.hidden) { stopVoice(); if(playing) setSound(false); } });
+  const pair = document.createElement('div');
+  pair.className = 'pair';
+  for (const n of [first, first + 1]) {
+    const ext = n === 6 && story.lastExtension || 'jpeg';
+    pair.append(photo(`${folder}/IMG0${n}.${ext}`, `Álbum de ${story.name}, foto ${n}`, 'polaroid'));
+  }
+  if (first === 1) {
+    const hint = document.createElement('span');
+    hint.id = 'photo-hint';
+    const label = document.createElement('span');
+    label.textContent = 'Clica aqui pra ver maior';
+    hint.append(label);
+    pair.firstElementChild.setAttribute('aria-describedby', hint.id);
+    pair.append(hint);
+  }
+  section.append(pair);
+  for (const paragraph of text.split(/\r?\n\s*\r?\n/)) {
+    const p = document.createElement('p');
+    p.textContent = paragraph;
+    section.append(p);
+  }
+  if (year) {
+    const ext = year === 2026 ? 'png' : 'jpeg';
+    section.append(photo(`family_portrait_${year}.${ext}`, 'Família em ' + year, 'portrait'));
+  }
+  return section;
+}
+
+async function prepare() {
+  $('start').disabled = true;
+  try {
+    const letter = await readLetter(story);
+    $('dedication').textContent = `Olá, ${letter.NOME}!`;
+    $('intro').textContent = 'Clique no play para ver uma mensagem especial para você!';
+    music.src = 'assets/audio/' + letter.MUSICA;
+    $('start').onclick = () => {
+      if (!$('chapters').childElementCount) {
+        $('salutation').textContent = letter.SAUDACAO;
+        $('hello').src = 'assets/gifs/leticia_chibi_bye.png';
+        $('chapters').append(chapter(letter.SOBRE, 1),
+          chapter(letter.TEXTO_2026, 3, 2026, letter.TITULO_2026),
+          chapter(letter.TEXTO_2027, 5, 2027, letter.TITULO_2027));
+        $('bye').src = 'assets/gifs/anime_chibi_2026_7.gif';
+        $('wish').textContent = letter.MENSAGEM_FINAL;
+        $('farewell').textContent = letter.DESPEDIDA;
+        $('signature').textContent = letter.ASSINATURA;
+      }
+      $('welcome').hidden = true;
+      $('letter').hidden = $('sound').hidden = false;
+      $('salutation').focus({preventScroll:true});
+      window.scrollTo(0, 0);
+      $('photo-hint').hidden = false;
+      window.addEventListener('scroll', dismissHint, {passive: true});
+      playMusic();
+    };
+  } catch (error) {
+    console.error(error);
+    $('intro').textContent = 'Não consegui abrir a carta. Toque para tentar novamente.';
+    $('start').onclick = prepare;
+  }
+  $('start').disabled = false;
+}
+function dismissHint() {
+  if (window.scrollY <= 0) return;
+  $('photo-hint').hidden = true;
+  window.removeEventListener('scroll', dismissHint);
+}
+
+function updateSoundButton(label) {
+  const button = $('sound');
+  button.textContent = music.paused ? '🔊' : '🔇';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+}
+function playMusic() {
+  music.play().catch(() => updateSoundButton('Tentar ligar som'));
+}
+music.onplay = music.onpause = () => {
+  updateSoundButton(music.paused ? 'Ligar som' : 'Desligar som');
+};
+$('sound').onclick = () => music.paused ? playMusic() : music.pause();
+$('close-photo').onclick = () => viewer.close();
+viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+$('restart').onclick = () => {
+  window.removeEventListener('scroll', dismissHint);
+  music.pause();
+  music.currentTime = 0;
+  $('letter').hidden = $('sound').hidden = true;
+  $('welcome').hidden = false;
+  $('start').focus({preventScroll:true});
+  window.scrollTo(0, 0);
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); });
+prepare();
 })();
