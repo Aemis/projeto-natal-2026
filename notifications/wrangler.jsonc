@@ -1,0 +1,8 @@
+{
+  "name": "natal-2026-avisos",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "ratelimits": [
+    {"name": "LIMIT", "namespace_id": "2026", "simple": {"limit": 60, "period": 60}}
+  ]
+}

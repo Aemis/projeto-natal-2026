@@ -64,6 +64,8 @@ if (!adminMode && Date.now() < revealAt.getTime()) {
   return;
 }
 
+const openingEndpoint = 'https://natal-2026-avisos.aemith.workers.dev/abertura';
+const notifyOpening = !adminMode && location.origin === 'https://aemis.github.io';
 const music = $('music');
 music.volume = 0.5;
 const viewer = $('viewer');
@@ -150,6 +152,12 @@ async function prepare() {
       $('photo-hint').hidden = false;
       window.addEventListener('scroll', dismissHint, {passive: true});
       playMusic();
+      if (notifyOpening) {
+        fetch(openingEndpoint, {
+          method: 'POST', body: story.name, credentials: 'omit',
+          referrerPolicy: 'no-referrer', keepalive: true
+        }).catch(() => {}); // A leitura independe do envio.
+      }
     };
   } catch (error) {
     console.error(error);
